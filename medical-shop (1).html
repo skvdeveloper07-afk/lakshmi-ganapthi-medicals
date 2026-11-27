@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAKSHMI GANAPTHI MEDICALS AND FANCY STORE</title>
+<style>
+:root{--green:#087d53;--dark:#055c3d;--pale:#eaf6ef;--ink:#24332b}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--green);color:#fff;text-align:center;padding:24px 14px}
+header h1{font-size:clamp(20px,4vw,30px);margin:0}header p{margin:9px 0 0}
+nav{background:var(--dark);padding:12px;text-align:center;position:sticky;top:0;z-index:5}
+nav a{color:#fff;text-decoration:none;margin:0 12px;font-weight:bold}
+.hero{text-align:center;padding:26px 14px;background:linear-gradient(135deg,#e1f4e8,#fff)}
+.hero h2{color:var(--green);margin:0 0 8px}
+#search{display:block;width:min(92%,650px);margin:18px auto;padding:13px;border:1px solid #cbd8cf;border-radius:10px;font-size:16px}
+.toolbar{max-width:1250px;margin:auto;padding:10px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#category{padding:11px;border:1px solid #cbd8cf;border-radius:8px;background:#fff;min-width:min(100%,260px)}
+#count{color:#52645a;font-size:14px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:16px;padding:16px;max-width:1300px;margin:auto}
+.card{background:#fff;border:1px solid #e1eae4;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #0000000c;display:flex;flex-direction:column}
+.pic{height:125px;background:var(--pale);display:grid;place-items:center;font-size:58px}
+.content{padding:13px;display:flex;flex-direction:column;flex:1}
+.content h3{font-size:16px;margin:0 0 7px}
+.cat{font-size:12px;color:var(--green);margin-bottom:8px}
+.price{font-weight:bold;color:var(--green);margin:8px 0}
+.enquiry{color:#a45d00}
+.rx{font-size:11px;color:#a13d32;background:#fff1ef;padding:6px;border-radius:6px;margin:4px 0}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px;background:var(--green);color:#fff;font-weight:bold}
+button:hover{background:var(--dark)}
+.content button{margin-top:auto}
+.cart{max-width:850px;margin:24px auto;background:#fff;padding:20px;border-radius:13px;box-shadow:0 3px 12px #0000000c}
+.cart h2{color:var(--green);margin-top:0}
+.cartrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf0ed;align-items:center}
+.cartrow button{background:#b64036;padding:6px 9px}
+#total{font-weight:bold;padding:15px 0}
+.whatsapp{background:#159b50;width:100%;padding:13px;font-size:16px}
+.note{max-width:1000px;margin:18px auto;padding:0 16px;color:#59675e;font-size:13px;line-height:1.5}
+.contact{text-align:center;background:#e2f3e8;padding:28px 14px;margin-top:24px}
+footer{text-align:center;background:var(--dark);color:white;padding:18px}
+.empty{text-align:center;padding:30px;color:#68766d;grid-column:1/-1}
+@media(max-width:520px){nav a{margin:0 6px;font-size:14px}.cart{margin:16px 10px}.products{padding:10px;gap:10px}}
+</style>
+</head>
+<body>
+<header>
+<h1>LAKSHMI GANAPTHI MEDICALS AND FANCY STORE</h1>
+<p>Your Trusted Medical & Healthcare Store</p>
+</header>
+<nav>
+<a href="#home">Home</a><a href="#products">Products</a><a href="#cart">Cart</a><a href="#contact">Contact</a>
+</nav>
+<section class="hero" id="home">
+<h2>Medicines & Healthcare Essentials</h2>
+<p>Search our suggested catalogue and enquire about availability.</p>
+<input id="search" type="search" placeholder="🔍 Search by product or category..." oninput="renderProducts()">
+</section>
+<div class="toolbar">
+<select id="category" onchange="renderProducts()"><option value="All">All categories</option></select>
+<span id="count"></span>
+</div>
+<main class="products" id="products"></main>
+<section class="cart" id="cart">
+<h2>🛒 Your Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<div id="total"></div>
+<button class="whatsapp" onclick="checkout()">Send enquiry on WhatsApp</button>
+</section>
+<div class="note">
+<strong>Important:</strong> This is a suggested catalogue, not a live inventory list. Confirm every item, brand, strength, stock status and price with the shop before publishing. Only the four prices specifically supplied by the shop are shown as confirmed. Other items show “Price on enquiry”. Prescription medicines are marked for prescription verification; this catalogue does not provide medical advice or recommend treatment. Product symbols are illustrative icons, not photographs of exact brands or packs.
+</div>
+<section class="contact" id="contact">
+<h2>Contact Our Shop</h2>
+<p>Ask us about product availability and prices.</p>
+<button class="whatsapp" style="max-width:340px" onclick="contactShop()">Chat with Our Shop</button>
+</section>
+<footer>© 2026 LAKSHMI GANAPTHI MEDICALS AND FANCY STORE</footer>
+
+<script>
+const products = [
+{name:"Paracetamol 500mg",category:"General Medicines",price:25,icon:"💊",confirmed:true},
+{name:"ORS 1 packet",category:"General Medicines",price:20,icon:"🧃",confirmed:true},
+{name:"Digital thermometer",category:"Medical Equipment",price:150,icon:"🌡️",confirmed:true},
+{name:"Cotton roll",category:"First Aid & Wound Care",price:30,icon:"🩹",confirmed:true},
+
+// General medicines and common OTC healthcare products
+...[
+["Paracetamol 650mg","💊"],["Antacid chewable tablets","💊"],["Antacid suspension","🧴"],
+["ORS sachets - assorted sizes","🧃"],["Vitamin C tablets","🍊"],["Vitamin B-complex tablets","💊"],
+["Multivitamin tablets","💊"],["Zinc tablets","💊"],["Calcium tablets","💊"],
+["Vitamin D3 supplement","☀️"],["Iron supplement","💊"],["Folic acid tablets","💊"],
+["Electrolyte powder","🥤"],["Throat lozenges","🍬"],["Saline nasal spray","💧"],
+["Saline nasal drops","💧"],["Cough syrup - dry cough type","🧴"],["Cough syrup - expectorant type","🧴"],
+["Pain relief balm","🧴"],["Pain relief gel","🧴"],["Pain relief spray","🧴"],
+["Medicated mouthwash","🫗"],["Lactulose syrup","🧴"],["Isabgol fibre","🌾"],
+["Digestive enzyme product","💊"],["Probiotic capsules","💊"],["Probiotic sachets","🧃"],
+["Motion sickness product","💊"],["Loperamide capsules","💊"],["Dicyclomine tablets","💊"]
+].map(([name,icon])=>({name,category:"General Medicines",icon})),
+
+// Blood pressure and cardiovascular prescription catalogue
+...[
+["Amlodipine 2.5mg"],["Amlodipine 5mg"],["Amlodipine 10mg"],
+["Telmisartan 20mg"],["Telmisartan 40mg"],["Telmisartan 80mg"],
+["Losartan 25mg"],["Losartan 50mg"],["Losartan 100mg"],
+["Olmesartan 10mg"],["Olmesartan 20mg"],["Olmesartan 40mg"],
+["Metoprolol 25mg"],["Metoprolol 50mg"],["Atenolol 25mg"],
+["Atenolol 50mg"],["Bisoprolol 2.5mg"],["Bisoprolol 5mg"],
+["Carvedilol 3.125mg"],["Carvedilol 6.25mg"],["Ramipril 2.5mg"],
+["Ramipril 5mg"],["Enalapril 5mg"],["Enalapril 10mg"],
+["Hydrochlorothiazide tablets"],["Chlorthalidone tablets"],["Indapamide tablets"],
+["Telmisartan + Amlodipine combination"],["Olmesartan + Amlodipine combination"],["Amlodipine + Atenolol combination"]
+].map(([name])=>({name,category:"BP & Heart Care",icon:"❤️",rx:true})),
+
+// Diabetes prescription medicines and monitoring supplies
+...[
+["Metformin 500mg"],["Metformin 850mg"],["Metformin 1000mg"],["Glimepiride 1mg"],
+["Glimepiride 2mg"],["Glimepiride 3mg"],["Gliclazide MR tablets"],["Glipizide tablets"],
+["Sitagliptin 50mg"],["Sitagliptin 100mg"],["Vildagliptin 50mg"],["Teneligliptin 20mg"],
+["Linagliptin 5mg"],["Dapagliflozin 5mg"],["Dapagliflozin 10mg"],["Empagliflozin 10mg"],
+["Empagliflozin 25mg"],["Pioglitazone tablets"],["Metformin + Glimepiride combination"],
+["Metformin + Sitagliptin combination"],["Insulin - enquire for prescribed type"]
+].map(([name])=>({name,category:"Diabetes Care",icon:"🩸",rx:true})),
+...[
+["Glucometer"],["Glucose test strips"],["Lancets"],["Lancing device"],
+["Glucose control solution"],["Insulin pen needles"],["Insulin storage travel case"]
+].map(([name])=>({name,category:"Diabetes Monitoring",icon:"🧪"})),
+
+// Cholesterol and heart care
+...[
+["Atorvastatin 10mg"],["Atorvastatin 20mg"],["Atorvastatin 40mg"],
+["Rosuvastatin 5mg"],["Rosuvastatin 10mg"],["Rosuvastatin 20mg"],
+["Clopidogrel 75mg"],["Aspirin low-dose tablets"],["Ezetimibe tablets"],
+["Fenofibrate tablets"],["Isosorbide mononitrate tablets"],["Ivabradine tablets"],
+["Digoxin tablets"],["Warfarin tablets"],["Apixaban tablets"]
+].map(([name])=>({name,category:"Cholesterol & Heart Care",icon:"❤️",rx:true})),
+
+// Thyroid, respiratory and allergy
+...[
+["Thyroxine 12.5mcg"],["Thyroxine 25mcg"],["Thyroxine 50mcg"],["Thyroxine 75mcg"],
+["Thyroxine 100mcg"],["Thyroxine 125mcg"],["Thyroxine 150mcg"]
+].map(([name])=>({name,category:"Thyroid Care",icon:"🦋",rx:true})),
+...[
+["Salbutamol inhaler"],["Budesonide inhaler"],["Formoterol + Budesonide inhaler"],
+["Ipratropium inhaler"],["Montelukast tablets"],["Cetirizine 10mg"],
+["Levocetirizine 5mg"],["Fexofenadine tablets"],["Loratadine tablets"],
+["Mometasone nasal spray"],["Fluticasone nasal spray"],["Nebulizer solution - prescribed type"]
+].map(([name])=>({name,category:"Respiratory & Allergy Care",icon:"💨",rx:true})),
+
+// Acidity and digestive
+...[
+["Pantoprazole 20mg"],["Pantoprazole 40mg"],["Omeprazole 20mg"],["Esomeprazole 40mg"],
+["Rabeprazole 20mg"],["Famotidine tablets"],["Sucralfate suspension"],["Simethicone drops"],
+["ORS and electrolyte products"],["Probiotic capsules"],["Lactulose syrup"],["Fibre supplement"]
+].map(([name])=>({name,category:"Digestive Care",icon:"🫗"})),
+
+// Anti-infective prescription catalogue - not OTC
+...[
+["Amoxicillin capsules"],["Azithromycin tablets"],["Cefixime tablets"],["Cefuroxime tablets"],
+["Doxycycline capsules"],["Metronidazole tablets"],["Ciprofloxacin tablets"],
+["Ofloxacin tablets"],["Co-amoxiclav tablets"],["Fluconazole capsules"],
+["Acyclovir tablets"],["Mupirocin ointment"],["Clotrimazole cream"],
+["Terbinafine cream"],["Permethrin lotion"]
+].map(([name])=>({name,category:"Prescription Anti-infectives",icon:"🧫",rx:true})),
+
+// Pain, bone and muscle prescription products
+...[
+["Ibuprofen tablets"],["Diclofenac tablets"],["Naproxen tablets"],["Aceclofenac tablets"],
+["Etoricoxib tablets"],["Muscle relaxant - prescribed type"],["Allopurinol tablets"],
+["Colchicine tablets"],["Gabapentin capsules"],["Pregabalin capsules"]
+].map(([name])=>({name,category:"Pain & Joint Care",icon:"🦴",rx:true})),
+
+// Vitamins, nutrition and supplements
+...[
+["Vitamin B12 tablets"],["Methylcobalamin tablets"],["Vitamin D3 sachets"],
+["Calcium + Vitamin D3 tablets"],["Iron + folic acid tablets"],["Zinc supplements"],
+["Omega-3 supplements"],["Magnesium supplements"],["Protein powder - nutrition product"],
+["ORS hydration sachets"],["Multivitamin syrup"],["Paediatric multivitamin drops"]
+].map(([name])=>({name,category:"Vitamins & Nutrition",icon:"🍎"})),
+
+// Baby, mother and family care
+...[
+["Baby diapers - assorted sizes"],["Baby wipes"],["Baby lotion"],["Baby shampoo"],
+["Baby wash"],["Baby powder"],["Baby rash cream"],["Baby feeding bottle"],
+["Baby feeding bottle brush"],["Baby nasal aspirator"],["Baby thermometer"],
+["Maternity pads"],["Breast pads"],["Pregnancy test kit"],["Ovulation test kit"],
+["Sanitary pads"],["Panty liners"],["Menstrual heat patch"]
+].map(([name])=>({name,category:"Baby & Mother Care",icon:"👶"})),
+
+// Skin, hair and personal care
+...[
+["Moisturizing lotion"],["Sunscreen lotion"],["Petroleum jelly"],["Calamine lotion"],
+["Antiseptic cream"],["Antifungal cream - enquire for type"],["Medicated shampoo"],
+["Anti-dandruff shampoo"],["Gentle skin cleanser"],["Hand sanitizer"],
+["Hand wash"],["Bath soap"],["Toothpaste"],["Toothbrush"],["Mouthwash"],
+["Lip balm"],["Foot care cream"],["Insect repellent"]
+].map(([name])=>({name,category:"Personal Care & Hygiene",icon:"🧴"})),
+
+// First aid, wound care and medical consumables
+...[
+["Adhesive bandages"],["Sterile gauze pads"],["Gauze roll"],["Elastic crepe bandage"],
+["Medical adhesive tape"],["Sterile wound dressing"],["Cotton balls"],["Cotton roll"],
+["Disposable gloves"],["Surgical face masks"],["Disposable aprons"],["Antiseptic liquid"],
+["Wound wash saline"],["Burn dressing"],["Triangular bandage"],["Eye pad"],
+["Micropore tape"],["Disposable underpads"],["Sharps container"]
+].map(([name])=>({name,category:"First Aid & Wound Care",icon:"🩹"})),
+
+// Devices, mobility and home monitoring
+...[
+["Digital BP monitor"],["Manual BP apparatus"],["Stethoscope"],["Pulse oximeter"],
+["Digital thermometer"],["Infrared thermometer"],["Nebulizer machine"],
+["Weighing scale"],["Heating pad"],["Hot water bag"],["Ice pack"],
+["Steam inhaler"],["Walking stick"],["Walker"],["Wheelchair"],
+["Knee support"],["Ankle support"],["Wrist support"],["Lumbar support belt"],
+["Cervical collar"],["Commode chair"],["Hospital bed - enquire"],["Bedside rail"]
+].map(([name])=>({name,category:"Medical Equipment & Mobility",icon:"🩺"})),
+
+// Elderly care and incontinence
+...[
+["Adult diapers - assorted sizes"],["Incontinence pads"],["Underpads / bed protectors"],
+["Disposable urine bags"],["Urine measuring container"],["Walking frame accessories"],
+["Pill organizer"],["Non-slip bathroom mat"],["Patient transfer belt"]
+].map(([name])=>({name,category:"Elderly & Home Care",icon:"🧓"})),
+
+// Eye, ear, dental and orthopaedic care
+...[
+["Lubricating eye drops"],["Sterile eye wash"],["Contact lens solution"],
+["Ear wax softening drops"],["Ear plugs"],["Dental floss"],["Dental mouth rinse"],
+["Denture cleaning tablets"],["Orthopaedic cervical pillow"],["Wrist brace"],
+["Elbow support"],["Abdominal support belt"]
+].map(([name])=>({name,category:"Eye, Ear, Dental & Supports",icon:"🦷"}))
+];
+
+let cart = [];
+let activeCategory = "All";
+
+function initCategories(){
+  const select = document.getElementById("category");
+  const categories = [...new Set(products.map(p=>p.category))].sort();
+  categories.forEach(cat=>{
+    const option=document.createElement("option");
+    option.value=cat; option.textContent=cat; select.appendChild(option);
+  });
+}
+
+function renderProducts(){
+  const term=document.getElementById("search").value.trim().toLowerCase();
+  const cat=document.getElementById("category").value;
+  const filtered=products.filter(p=>
+    (cat==="All" || p.category===cat) &&
+    (p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term))
+  );
+  document.getElementById("count").textContent=filtered.length+" products shown";
+  const area=document.getElementById("products");
+  area.innerHTML="";
+  if(!filtered.length){area.innerHTML='<div class="empty">No matching products found.</div>';return;}
+  filtered.forEach((p)=>{
+    const card=document.createElement("article");card.className="card";
+    const pic=document.createElement("div");pic.className="pic";pic.textContent=p.icon||"💊";
+    const content=document.createElement("div");content.className="content";
+    const title=document.createElement("h3");title.textContent=p.name;
+    const category=document.createElement("div");category.className="cat";category.textContent=p.category;
+    content.append(title,category);
+    if(p.rx){const rx=document.createElement("div");rx.className="rx";rx.textContent="Prescription verification required";content.append(rx);}
+    const price=document.createElement("div");price.className="price "+(p.confirmed?"":"enquiry");
+    price.textContent=p.confirmed?"₹"+p.price:"Price on enquiry";content.append(price);
+    const btn=document.createElement("button");btn.textContent="Add to enquiry cart";btn.onclick=()=>addToCart(p);content.append(btn);
+    card.append(pic,content);area.append(card);
+  });
+}
+function addToCart(product){
+  const found=cart.find(x=>x.name===product.name);
+  if(found)found.quantity++;else cart.push({...product,quantity:1});
+  renderCart();
+}
+function renderCart(){
+  const area=document.getElementById("cartItems"),totalArea=document.getElementById("total");
+  area.innerHTML="";
+  if(!cart.length){area.textContent="Your cart is empty.";totalArea.textContent="";return;}
+  let total=0;
+  cart.forEach(item=>{
+    if(item.confirmed)total+=item.price*item.quantity;
+    const row=document.createElement("div");row.className="cartrow";
+    const label=document.createElement("span");
+    label.textContent=item.name+" × "+item.quantity+" — "+(item.confirmed?"₹"+(item.price*item.quantity):"Price on enquiry");
+    const remove=document.createElement("button");remove.textContent="Remove";
+    remove.onclick=()=>{cart=cart.filter(x=>x.name!==item.name);renderCart();};
+    row.append(label,remove);area.append(row);
+  });
+  const hasEnquiry=cart.some(x=>!x.confirmed);
+  totalArea.textContent="Confirmed-price subtotal: ₹"+total+(hasEnquiry?" | Other items: price on enquiry":"");
+}
+function checkout(){
+  if(!cart.length){alert("Please add products to your enquiry cart.");return;}
+  let lines=["Hello, I would like to enquire about these products from LAKSHMI GANAPTHI MEDICALS AND FANCY STORE:"];
+  cart.forEach(p=>lines.push(p.name+" x "+p.quantity+" — "+(p.confirmed?"₹"+(p.price*p.quantity):"Price on enquiry")+(p.rx?" (prescription verification required)":"")));
+  lines.push("Please confirm stock, exact brand/strength, prescription requirements and final prices.");
+  lines.push("Confirmed-price subtotal only: ₹"+cart.reduce((s,p)=>s+(p.confirmed?p.price*p.quantity:0),0));
+  window.open("https://wa.me/919177713481?text="+encodeURIComponent(lines.join("\n")),"_blank");
+}
+function contactShop(){
+  const msg=encodeURIComponent("Hello, I would like to enquire about medicines and healthcare products.");
+  window.open("https://wa.me/919177713481?text="+msg,"_blank");
+}
+initCategories();renderProducts();renderCart();
+</script>
+</body>
+</html>
